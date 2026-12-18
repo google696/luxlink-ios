@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:onexray/core/tools/platform.dart';
 import 'package:onexray/l10n/localizations/app_localizations.dart';
 import 'package:onexray/pages/settings/controller.dart';
 import 'package:onexray/pages/shared/widgets/page_app_bar.dart';
@@ -75,52 +74,12 @@ class AboutOneXrayPage extends StatelessWidget {
                           link: SettingsLink.website,
                         ),
                         _LinkRow(
+                          label: l10n.prototypePrivacyPolicy,
+                          link: SettingsLink.privacy,
+                        ),
+                        _LinkRow(
                           label: l10n.prototypeReleaseNotes,
                           link: SettingsLink.releaseNotes,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    SettingSection(
-                      title: l10n.prototypeHelpCommunity,
-                      headerInset: 0,
-                      padding: EdgeInsets.zero,
-                      dividerIndent: 0,
-                      children: [
-                        _LinkRow(
-                          label: l10n.prototypeDocumentation,
-
-                          link: SettingsLink.documentation,
-                        ),
-                        if (AppPlatform.isMobile || AppPlatform.isMacOS)
-                          _LinkRow(
-                            label: l10n.prototypeRateOneXray,
-
-                            link: SettingsLink.review,
-                          ),
-                        _LinkRow(
-                          label: l10n.prototypeCommunity,
-
-                          link: SettingsLink.community,
-                        ),
-                        _LinkRow(
-                          label: l10n.prototypeSendFeedback,
-
-                          link: SettingsLink.feedback,
-                        ),
-                        _LinkRow(
-                          label: l10n.prototypeSourceCode,
-
-                          link: SettingsLink.source,
-                        ),
-                        _LinkRow(
-                          label: l10n.prototypeAcknowledgements,
-                          link: SettingsLink.credits,
-                        ),
-                        _LinkRow(
-                          label: l10n.prototypePrivacyPolicy,
-
-                          link: SettingsLink.privacy,
                         ),
                       ],
                     ),

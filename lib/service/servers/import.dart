@@ -28,6 +28,7 @@ import 'package:onexray/service/shared/share/xray_share_reader.dart';
 import 'package:onexray/service/servers/subscription/model.dart';
 import 'package:onexray/service/servers/subscription/service.dart';
 import 'package:onexray/service/servers/outbound/map.dart';
+import 'package:onexray/service/servers/share_link_fallback.dart';
 import 'package:onexray/service/servers/outbound/state_db.dart';
 import 'package:onexray/service/connect/raw/db.dart';
 import 'package:onexray/service/connect/raw/validator.dart';
@@ -418,10 +419,23 @@ class ServerImportService {
         }
       }
       if (other.any((line) => line.trim().isNotEmpty)) {
-        try {
-          rows.addAll(await _parse(other.join('\n')));
-        } catch (_) {
-          // Other valid App links in this input may still be imported.
+        // libXray rejects classic vmess://base64(JSON) and hysteria2://
+        // links; convert those locally and send the rest to libXray.
+        final fallback = parseLegacyShareLinks(other.join('\n'));
+        for (final outbound in fallback.outbounds) {
+          try {
+            final error = await _validate(XrayValidation.nodes([outbound]));
+            if (error.isEmpty) rows.add(outboundCompanion(outbound));
+          } catch (_) {
+            // Skip invalid links without discarding the remaining input.
+          }
+        }
+        if (fallback.remainingText.trim().isNotEmpty) {
+          try {
+            rows.addAll(await _parse(fallback.remainingText));
+          } catch (_) {
+            // Other valid App links in this input may still be imported.
+          }
         }
       }
       geoData.removeWhere(

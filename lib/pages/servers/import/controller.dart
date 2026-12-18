@@ -21,7 +21,6 @@ import 'package:onexray/service/servers/subscription/failure.dart';
 import 'package:onexray/service/servers/subscription/model.dart';
 import 'package:onexray/service/servers/subscription/service.dart';
 import 'package:onexray/service/servers/subscription/validator.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:re_editor/re_editor.dart';
 
 enum ServerImportAction { scan, paste, subscription, file, json, raw }
@@ -752,12 +751,9 @@ class ServerImportController extends PageCubit<ServerImportPageState> {
 
   Future<String?> _scan(BuildContext context) async {
     if (!supportsScan) return null;
-    final permission = await Permission.camera.request();
-    if (!context.mounted) return null;
-    if (!permission.isGranted) {
-      await ContextAlert.showPermissionDialog(context);
-      return null;
-    }
+    // Let mobile_scanner trigger the system camera prompt itself;
+    // permission_handler can report denied on iOS when its camera
+    // permission is not compiled in, which blocked scanning entirely.
     var completed = false;
     return Navigator.of(context).push<String>(
       MaterialPageRoute(

@@ -35,10 +35,5 @@ class DocURLHelper {
     return uri;
   }
 
-  static Uri privacyUri() {
-    final path = _localizedDocsPath("privacy");
-    final uri = Uri.https(_domain, path);
-    ygLogger("$uri");
-    return uri;
-  }
+  static Uri privacyUri() => Uri.parse('https://luxwr.com/privacy.html');
 }
