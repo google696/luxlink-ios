@@ -329,7 +329,7 @@
   "subscriptionMissingAgeSecretKey": "This encrypted subscription requires an age secret key",
   "subscriptionDecryptFailed": "Unable to decrypt the subscription with this age key",
   "subscriptionDecryptedTooLarge": "The decrypted subscription exceeds the 16 MiB limit",
-  "sharePageLuxLinkLink": "LuxLink link",
+  "sharePageOneXrayLink": "LuxLink link",
   "sharePageQRCode": "QRCode",
   "sharePageSaveQRCode": "Save QR image",
   "sharePageShowQRCode": "Show QR code",
@@ -634,8 +634,8 @@
   "@prototypeGoToHome": {
     "description": "Approved prototype copy: Go to Home"
   },
-  "prototypeStartUsingLuxLink": "Start using LuxLink",
-  "@prototypeStartUsingLuxLink": {
+  "prototypeStartUsingOneXray": "Start using LuxLink",
+  "@prototypeStartUsingOneXray": {
     "description": "Approved prototype copy: Start using LuxLink"
   },
   "prototypeUseCompleteRawJson": "Use a complete Raw JSON configuration",
@@ -918,8 +918,8 @@
   "@prototypeRawRuntimeOverrideNotice": {
     "description": "Raw JSON runtime ownership notice, including the limited platform tunIn override."
   },
-  "prototypeAddServersToLuxLink": "Add servers to LuxLink",
-  "@prototypeAddServersToLuxLink": {
+  "prototypeAddServersToOneXray": "Add servers to LuxLink",
+  "@prototypeAddServersToOneXray": {
     "description": "Approved prototype copy: Add servers to LuxLink"
   },
   "prototypeChooseAddMethod": "Choose how you want to add servers.",
@@ -1659,8 +1659,8 @@
   "@prototypeAbout": {
     "description": "Approved prototype copy: About"
   },
-  "prototypeAboutLuxLink": "About LuxLink",
-  "@prototypeAboutLuxLink": {
+  "prototypeAboutOneXray": "About LuxLink",
+  "@prototypeAboutOneXray": {
     "description": "Approved prototype copy: About LuxLink"
   },
   "prototypeAppInformation": "App information, documentation, and support.",
@@ -1700,8 +1700,8 @@
   "@prototypeDocumentation": {
     "description": "Approved prototype copy: Documentation"
   },
-  "prototypeRateLuxLink": "Rate LuxLink",
-  "@prototypeRateLuxLink": {
+  "prototypeRateOneXray": "Rate LuxLink",
+  "@prototypeRateOneXray": {
     "description": "Rate LuxLink in the platform app store"
   },
   "prototypeCommunity": "Community",
@@ -2634,7 +2634,7 @@
   "@sharePageSaveQRCode": {
     "description": "Approved prototype copy: Save QR image"
   },
-  "@sharePageLuxLinkLink": {
+  "@sharePageOneXrayLink": {
     "description": "Approved prototype copy: LuxLink link"
   },
   "@desktopSettingsPageSectionStartup": {

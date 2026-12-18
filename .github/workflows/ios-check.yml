@@ -53,6 +53,13 @@ jobs:
         working-directory: OneXray
         run: flutter pub get
 
+      - name: Generate code (l10n, build_runner, ffigen)
+        working-directory: OneXray
+        run: |
+          flutter gen-l10n
+          dart run build_runner build
+          dart run tool/ffigen.dart
+
       - name: Build iOS (no codesign)
         working-directory: OneXray
         run: flutter build ios --release --no-codesign
