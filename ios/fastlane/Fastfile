@@ -65,6 +65,8 @@ platform :ios do
       workspace: 'Runner.xcworkspace',
       scheme: 'Runner',
       export_method: 'app-store-connect',
+      suppress_xcode_output: false,
+      xcodebuild_formatter: '',
       xcargs: auth_args,
       output_directory: File.expand_path('../../../output', __dir__),
       output_name: 'LuxLink-ios'

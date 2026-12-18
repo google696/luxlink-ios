@@ -55,6 +55,10 @@ jobs:
           dart run build_runner build
           dart run tool/ffigen.dart
 
+      - name: Analyze Dart
+        working-directory: OneXray
+        run: dart analyze --no-fatal-warnings --no-fatal-infos lib
+
       - name: Restore App Store Connect API key
         env:
           ASC_KEY_B64: ${{ secrets.FASTLANE_ASC_KEY_BASE64 }}
@@ -66,3 +70,9 @@ jobs:
           FASTLANE_ASC_KEY_ID: ${{ secrets.FASTLANE_ASC_KEY_ID }}
           FASTLANE_ASC_ISSUER_ID: ${{ secrets.FASTLANE_ASC_ISSUER_ID }}
         run: fastlane ci
+
+      - name: Dump gym logs on failure
+        if: failure()
+        run: |
+          df -h || true
+          tail -n 400 ~/Library/Logs/gym/*.log || true
