@@ -82,7 +82,8 @@ Map<String, dynamic>? _parseVmess(String body) {
     return null;
   }
   if (json is! Map<String, dynamic>) return null;
-  String str(String key) => json[key]?.toString().trim() ?? '';
+  final map = json;
+  String str(String key) => map[key]?.toString().trim() ?? '';
   final address = str('add');
   final id = str('id');
   final port = int.tryParse(str('port'));
