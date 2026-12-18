@@ -82,7 +82,7 @@ public enum Constants {
     #endif
 }
 
-private let teamAppGroupId = "2CKAULFA9J.com.luxwr.luxlink"
+private let teamAppGroupId = "F9VLMGG7XN.com.luxwr.luxlink"
 private let groupAppGroupId = "group.com.luxwr.luxlink"
 private let seGroupAppGroupId = "group.com.luxwr.luxlink.se"
 

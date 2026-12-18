@@ -1,0 +1,68 @@
+name: iOS TestFlight
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: OneXray
+
+      - uses: actions/checkout@v4
+        with:
+          repository: XTLS/libXray
+          ref: main
+          path: libXray
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Setup Flutter
+        uses: ./OneXray/.github/actions/setup-flutter
+
+      - name: Build Xray core (LibXray.xcframework)
+        working-directory: libXray
+        run: python3 build/main.py apple go
+
+      - name: Stage core and geodata
+        run: |
+          mkdir -p OneXray/swift/all OneXray/assets/dat
+          rm -rf OneXray/swift/all/LibXray.xcframework
+          cp -R libXray/LibXray.xcframework OneXray/swift/all/
+          rm -rf OneXray/assets/dat
+          cp -R libXray/dat OneXray/assets/dat
+
+      - name: Flutter pub get and codegen
+        working-directory: OneXray
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          dart run build_runner build
+          dart run tool/ffigen.dart
+
+      - name: Restore App Store Connect API key
+        env:
+          ASC_KEY_B64: ${{ secrets.FASTLANE_ASC_KEY_BASE64 }}
+        run: echo "$ASC_KEY_B64" | base64 -d > OneXray/ios/fastlane/AuthKey.p8
+
+      - name: Build and upload to TestFlight
+        working-directory: OneXray/ios
+        env:
+          FASTLANE_ASC_KEY_ID: ${{ secrets.FASTLANE_ASC_KEY_ID }}
+          FASTLANE_ASC_ISSUER_ID: ${{ secrets.FASTLANE_ASC_ISSUER_ID }}
+        run: fastlane ci

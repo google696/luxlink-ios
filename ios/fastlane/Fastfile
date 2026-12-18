@@ -36,7 +36,7 @@ platform :ios do
         skip_build_archive: true,
         archive_path: "../build/ios/archive/Runner.xcarchive",
         output_directory: File.expand_path('../../../output', __dir__),
-        output_name: 'OneXray-ios',
+        output_name: 'LuxLink-ios',
         export_options: {
           method: 'app-store-connect',
           provisioningProfiles: {
@@ -45,6 +45,32 @@ platform :ios do
             'com.luxwr.luxlink.widget' => 'LuxLinkiOSWidget'
           }
         })
+    upload_to_testflight(
+      api_key: api_key,
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  lane :ci do
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch('FASTLANE_ASC_KEY_ID'),
+      issuer_id: ENV.fetch('FASTLANE_ASC_ISSUER_ID'),
+      key_filepath: './fastlane/AuthKey.p8'
+    )
+
+    key_path = File.expand_path('./fastlane/AuthKey.p8', __dir__ + '/..')
+    auth_args = "-allowProvisioningUpdates "       "-authenticationKeyPath #{key_path} "       "-authenticationKeyID #{ENV.fetch('FASTLANE_ASC_KEY_ID')} "       "-authenticationKeyIssuerID #{ENV.fetch('FASTLANE_ASC_ISSUER_ID')}"
+
+    build_app(
+      workspace: 'Runner.xcworkspace',
+      scheme: 'Runner',
+      export_method: 'app-store-connect',
+      xcargs: auth_args,
+      export_xcargs: auth_args,
+      output_directory: File.expand_path('../../../output', __dir__),
+      output_name: 'LuxLink-ios'
+    )
+
     upload_to_testflight(
       api_key: api_key,
       skip_waiting_for_build_processing: true
