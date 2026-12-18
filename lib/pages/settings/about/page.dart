@@ -144,6 +144,7 @@ class _LinkRow extends StatelessWidget {
     return SettingRow(
       title: label,
       leading: Icon(switch (link) {
+        SettingsLink.website => LucideIcons.globe,
         SettingsLink.documentation => LucideIcons.bookOpen,
         SettingsLink.releaseNotes => LucideIcons.history,
         SettingsLink.review => LucideIcons.star,
