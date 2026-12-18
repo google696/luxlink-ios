@@ -7,7 +7,7 @@ on:
 
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,11 @@ jobs:
           repository: XTLS/libXray
           ref: main
           path: libXray
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
 
       - uses: actions/setup-go@v5
         with:
