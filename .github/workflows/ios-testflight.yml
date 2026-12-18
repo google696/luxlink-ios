@@ -57,7 +57,7 @@ jobs:
 
       - name: Analyze Dart
         working-directory: OneXray
-        run: dart analyze --no-fatal-warnings --no-fatal-infos lib
+        run: dart analyze --no-fatal-warnings lib
 
       - name: Restore App Store Connect API key
         env:
