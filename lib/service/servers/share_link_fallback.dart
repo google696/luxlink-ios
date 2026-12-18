@@ -44,7 +44,10 @@ List<String> _expandBase64Blob(String text) {
 }
 
 String? _tryBase64Decode(String value) {
-  var normalized = value.replaceAll('-', '+').replaceAll('_', '/');
+  var normalized = value
+      .replaceAll(RegExp(r'\s+'), '')
+      .replaceAll('-', '+')
+      .replaceAll('_', '/');
   final remainder = normalized.length % 4;
   if (remainder != 0) normalized += '=' * (4 - remainder);
   try {
@@ -104,7 +107,10 @@ Map<String, dynamic>? _parseVmess(String body) {
         'serverName': str('sni').isNotEmpty ? str('sni') : host,
         if (str('alpn').isNotEmpty) 'alpn': str('alpn').split(','),
         if (str('fp').isNotEmpty) 'fingerprint': str('fp'),
-        if (str('allowInsecure') == '1' || str('allowInsecure') == 'true')
+        if (str('allowInsecure') == '1' ||
+            str('allowInsecure') == 'true' ||
+            str('insecure') == '1' ||
+            str('insecure') == 'true')
           'allowInsecure': true,
       },
     if (network == 'websocket')

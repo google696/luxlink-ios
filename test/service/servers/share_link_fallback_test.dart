@@ -44,6 +44,27 @@ void main() {
     expect(result.outbounds.single['protocol'], 'vmess');
   });
 
+  test('pretty vmess JSON with CRLF and unknown fields converts', () {
+    final payload = base64Encode(
+      utf8.encode(
+        '{\r\n  "v": "2",\r\n  "ps": "Fake Pretty",\r\n'
+        '  "add": "example.com",\r\n  "port": 443,\r\n'
+        '  "id": "11111111-2222-3333-4444-555555555555",\r\n'
+        '  "aid": "0",\r\n  "scy": "auto",\r\n  "net": "ws",\r\n'
+        '  "type": "none",\r\n  "host": "cdn.example.com",\r\n'
+        '  "path": "/ws",\r\n  "tls": "tls",\r\n'
+        '  "sni": "example.com",\r\n  "alpn": "",\r\n  "fp": "",\r\n'
+        '  "insecure": "0",\r\n  "vcn": "",\r\n  "pcs": ""\r\n}',
+      ),
+    );
+    final result = parseLegacyShareLinks('vmess://$payload');
+    expect(result.outbounds, hasLength(1));
+    final stream = result.outbounds.single['streamSettings'] as Map;
+    expect(stream['network'], 'websocket');
+    expect(stream['security'], 'tls');
+    expect((stream['tlsSettings'] as Map).containsKey('alpn'), isFalse);
+  });
+
   test('hysteria2 link converts to outbound', () {
     final result = parseLegacyShareLinks(
       'hysteria2://fake-password@example.com:8443?sni=example.com'
