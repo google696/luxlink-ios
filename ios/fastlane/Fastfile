@@ -15,9 +15,9 @@ platform :ios do
     )
 
     [
-      ['net.yuandev.onexray', 'OneXrayiOS'],
-      ['net.yuandev.onexray.tun', 'OneXrayiOSTun'],
-      ['net.yuandev.onexray.widget', 'OneXrayiOSWidget']
+      ['com.luxwr.luxlink', 'LuxLinkiOS'],
+      ['com.luxwr.luxlink.tun', 'LuxLinkiOSTun'],
+      ['com.luxwr.luxlink.widget', 'LuxLinkiOSWidget']
     ].each do |app_identifier, provisioning_name|
       get_provisioning_profile(
         api_key: api_key,
@@ -40,9 +40,9 @@ platform :ios do
         export_options: {
           method: 'app-store-connect',
           provisioningProfiles: {
-            'net.yuandev.onexray' => 'OneXrayiOS',
-            'net.yuandev.onexray.tun' => 'OneXrayiOSTun',
-            'net.yuandev.onexray.widget' => 'OneXrayiOSWidget'
+            'com.luxwr.luxlink' => 'LuxLinkiOS',
+            'com.luxwr.luxlink.tun' => 'LuxLinkiOSTun',
+            'com.luxwr.luxlink.widget' => 'LuxLinkiOSWidget'
           }
         })
     upload_to_testflight(

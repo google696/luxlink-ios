@@ -34,7 +34,7 @@ class AboutOneXrayPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     SettingSection(
-                      title: 'OneXray',
+                      title: '光链 LuxLink',
                       padding: EdgeInsets.zero,
                       dividerIndent: 0,
                       children: [
@@ -69,6 +69,10 @@ class AboutOneXrayPage extends StatelessWidget {
                                 ? null
                                 : () => controller.checkUpdate(context),
                           ),
+                        ),
+                        _LinkRow(
+                          label: 'luxwr.com',
+                          link: SettingsLink.website,
                         ),
                         _LinkRow(
                           label: l10n.prototypeReleaseNotes,

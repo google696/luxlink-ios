@@ -4,7 +4,7 @@ import Darwin
 /// Retires starts synchronously, while Core work and Stop wait on a background queue.
 final class XrayRuntimeLifecycle: @unchecked Sendable {
     private let stateLock = NSLock()
-    private let coreQueue = DispatchQueue(label: "net.yuandev.onexray.core.lifecycle", qos: .userInitiated)
+    private let coreQueue = DispatchQueue(label: "com.luxwr.luxlink.core.lifecycle", qos: .userInitiated)
     private var generation: UInt64 = 0
 
     func beginStart() -> UInt64 {

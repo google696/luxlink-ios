@@ -75,6 +75,7 @@ class SettingsPageState {
 }
 
 enum SettingsLink {
+  website,
   documentation,
   releaseNotes,
   review,
@@ -275,17 +276,18 @@ class SettingsController extends PageCubit<SettingsPageState> {
   Future<void> openLink(BuildContext context, SettingsLink link) async {
     emit(state.copyWith(clearFailure: true));
     final uri = switch (link) {
+      SettingsLink.website => Uri.parse('https://luxwr.com'),
       SettingsLink.documentation => DocURLHelper.docUri(),
       SettingsLink.releaseNotes => Uri.parse(
-        'https://github.com/YuanDevTeam/OneXray/releases',
+        'https://github.com/google696/luxlink-ios/releases',
       ),
       SettingsLink.review => null,
-      SettingsLink.community => Uri.parse('https://t.me/YuanDevTeam'),
+      SettingsLink.community => Uri.parse('https://luxwr.com'),
       SettingsLink.feedback => Uri.parse(
-        'https://github.com/YuanDevTeam/OneXray/issues/new',
+        'https://github.com/google696/luxlink-ios/issues/new',
       ),
       SettingsLink.source => Uri.parse(
-        'https://github.com/YuanDevTeam/OneXray',
+        'https://github.com/google696/luxlink-ios',
       ),
       SettingsLink.credits => DocURLHelper.creditsUri(),
       SettingsLink.privacy => DocURLHelper.privacyUri(),

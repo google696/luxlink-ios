@@ -99,9 +99,9 @@ enum AppleWidgetLocalization {
 
 /// Separate files let the app change language without overwriting a tunnel event.
 struct AppleWidgetStore: Sendable {
-    static let appGroup = "group.net.yuandev.onexray"
-    static let kind = "net.yuandev.onexray.connection"
-    static let controlKind = "net.yuandev.onexray.vpn"
+    static let appGroup = "group.com.luxwr.luxlink"
+    static let kind = "com.luxwr.luxlink.connection"
+    static let controlKind = "com.luxwr.luxlink.vpn"
     let directory: URL
 
     static var shared: AppleWidgetStore? {

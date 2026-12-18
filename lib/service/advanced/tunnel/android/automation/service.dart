@@ -18,7 +18,7 @@ class AndroidAutomationService {
   final AppleWidgetHostApi _appleApi;
   final bool _supportedIOS;
 
-  static const packageName = 'net.yuandev.onexray';
+  static const packageName = 'com.luxwr.luxlink';
   static const receiver = '$packageName.automation.VpnAutomationReceiver';
   static const startAction = '$packageName.action.START_VPN';
   static const stopAction = '$packageName.action.STOP_VPN';

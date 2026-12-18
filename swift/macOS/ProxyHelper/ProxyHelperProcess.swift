@@ -4,7 +4,7 @@ import Foundation
 /// Owns only the child it created. Never adopts or stops processes by name.
 final class DesktopProxyProcess: @unchecked Sendable {
     private let process = Process()
-    private let queue = DispatchQueue(label: "net.yuandev.onexray.proxy.ipc", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.luxwr.luxlink.proxy.ipc", qos: .userInitiated)
     private let parentSocket: FileHandle
     private let childSocket: FileHandle
     private var nextCommandID: UInt64 = 0

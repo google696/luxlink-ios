@@ -180,7 +180,7 @@ final class ExtensionRequestDriver: NSObject, OSSystemExtensionRequestDelegate, 
         }
     }
 
-    private static let delegateQueue = DispatchQueue(label: "net.yuandev.onexray.system-extension")
+    private static let delegateQueue = DispatchQueue(label: "com.luxwr.luxlink.system-extension")
 
     private let forceReplace: Bool
     private let waitForTerminalResult: Bool

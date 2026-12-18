@@ -1,0 +1,53 @@
+name: iOS unsigned build check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: OneXray
+
+      - uses: actions/checkout@v4
+        with:
+          repository: XTLS/libXray
+          ref: main
+          path: libXray
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Setup Flutter
+        uses: ./OneXray/.github/actions/setup-flutter
+
+      - name: Build Xray core (LibXray.xcframework)
+        working-directory: libXray
+        run: python3 build/main.py apple go
+
+      - name: Stage core and geodata
+        run: |
+          mkdir -p OneXray/swift/all OneXray/assets/dat
+          rm -rf OneXray/swift/all/LibXray.xcframework
+          cp -R libXray/LibXray.xcframework OneXray/swift/all/
+          rm -rf OneXray/assets/dat
+          cp -R libXray/dat OneXray/assets/dat
+
+      - name: Flutter pub get
+        working-directory: OneXray
+        run: flutter pub get
+
+      - name: Build iOS (no codesign)
+        working-directory: OneXray
+        run: flutter build ios --release --no-codesign

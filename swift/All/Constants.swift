@@ -82,9 +82,9 @@ public enum Constants {
     #endif
 }
 
-private let teamAppGroupId = "2CKAULFA9J.net.yuandev.onexray"
-private let groupAppGroupId = "group.net.yuandev.onexray"
-private let seGroupAppGroupId = "group.net.yuandev.onexray.se"
+private let teamAppGroupId = "2CKAULFA9J.com.luxwr.luxlink"
+private let groupAppGroupId = "group.com.luxwr.luxlink"
+private let seGroupAppGroupId = "group.com.luxwr.luxlink.se"
 
 public func appGroupId() -> String {
     #if os(iOS)
@@ -98,8 +98,8 @@ public func appGroupId() -> String {
     #endif
 }
 
-private let tunId = "net.yuandev.onexray.tun"
-private let seTunId = "net.yuandev.onexray.se.tun"
+private let tunId = "com.luxwr.luxlink.tun"
+private let seTunId = "com.luxwr.luxlink.se.tun"
 
 public func packetTunnelId() -> String {
     #if os(iOS)

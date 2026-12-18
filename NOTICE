@@ -1,0 +1,18 @@
+LuxLink iOS
+===========
+
+LuxLink iOS is a rebranded build of the open-source OneXray client
+(https://github.com/YuanDevTeam/OneXray), modified for the LuxLink
+brand: app name, icon, bundle identifiers, app group and website links.
+
+OneXray is licensed under the GNU General Public License v3.0 (see
+LICENSE), with an additional VPN Provider Exception (see
+LICENSE-EXCEPTION). This repository is a general-purpose client and is
+distributed under GPL-3.0; the full corresponding source is this
+repository.
+
+The Xray core is provided by libXray / Xray-core
+(https://github.com/XTLS/libXray, https://github.com/XTLS/Xray-core),
+licensed under MPL-2.0.
+
+Website: https://luxwr.com

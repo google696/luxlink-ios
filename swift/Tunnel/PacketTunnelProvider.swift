@@ -48,7 +48,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider, @unchecked Sendable {
         return nil
     }
 
-    private static let stateQueue = DispatchQueue(label: "net.yuandev.onexray.tunnel.state")
+    private static let stateQueue = DispatchQueue(label: "com.luxwr.luxlink.tunnel.state")
     private let lifecycle = XrayRuntimeLifecycle()
     private var startContinuation: (generation: UInt64, continuation: CheckedContinuation<Void, Error>)?
     private var pendingStartSignal = false

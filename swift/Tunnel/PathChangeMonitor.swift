@@ -10,7 +10,7 @@ import Network
 /// the local addresses whose connections to keep, or is nil to close all of them.
 final class PathChangeMonitor: @unchecked Sendable {
     private let monitor = NWPathMonitor()
-    private let queue = DispatchQueue(label: "net.yuandev.onexray.tunnel.path")
+    private let queue = DispatchQueue(label: "com.luxwr.luxlink.tunnel.path")
     // Everything below is confined to `queue`.
     private var policy: PathChangePolicy
     private var path: NWPath?
