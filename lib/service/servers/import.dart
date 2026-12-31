@@ -29,6 +29,7 @@ import 'package:onexray/service/servers/subscription/model.dart';
 import 'package:onexray/service/servers/subscription/service.dart';
 import 'package:onexray/service/servers/outbound/map.dart';
 import 'package:onexray/service/servers/share_link_fallback.dart';
+import 'package:onexray/service/servers/clash_yaml.dart';
 import 'package:onexray/service/servers/outbound/state_db.dart';
 import 'package:onexray/service/connect/raw/db.dart';
 import 'package:onexray/service/connect/raw/validator.dart';
@@ -208,7 +209,7 @@ class ServerImportService {
   }
 
   static List<_ImportLine> _inputLines(String text) =>
-      text.trimLeft().startsWith('{')
+      text.trimLeft().startsWith('{') || looksLikeClashYaml(text)
       ? [_ImportLine._(text, null, null)]
       : text.split('\n').map(_ImportLine.parse).toList();
 
@@ -346,6 +347,18 @@ class ServerImportService {
           }
         }
         return ServerImportPreview(await _parse(text));
+      }
+      if (looksLikeClashYaml(text)) {
+        final rows = <CoreConfigCompanion>[];
+        for (final outbound in parseClashYaml(text)) {
+          try {
+            final error = await _validate(XrayValidation.nodes([outbound]));
+            if (error.isEmpty) rows.add(outboundCompanion(outbound));
+          } catch (_) {
+            // Skip nodes Xray rejects without discarding the rest.
+          }
+        }
+        return ServerImportPreview(rows);
       }
       final rows = <CoreConfigCompanion>[];
       final geoData = <OneXrayGeoDataLink>[];
@@ -631,7 +644,7 @@ class ServerImportService {
       type: FileType.custom,
       allowedExtensions: jsonOnly
           ? ['json', 'txt']
-          : ['json', 'txt', 'png', 'jpg', 'jpeg', 'webp'],
+          : ['json', 'txt', 'yaml', 'yml', 'png', 'jpg', 'jpeg', 'webp'],
     );
     if (file == null) {
       return null;

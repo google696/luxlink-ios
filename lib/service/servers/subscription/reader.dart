@@ -8,6 +8,7 @@ import 'package:onexray/core/db/database/enum.dart';
 import 'package:onexray/core/pigeon/host_api.dart';
 import 'package:onexray/core/tools/json.dart';
 import 'package:onexray/service/advanced/xray/geodata/service.dart';
+import 'package:onexray/service/servers/clash_yaml.dart';
 import 'package:onexray/service/servers/outbound/map.dart';
 import 'package:onexray/service/servers/outbound/state_db.dart';
 import 'package:onexray/service/servers/subscription/model.dart';
@@ -271,11 +272,26 @@ class SubscriptionConfigurationReader {
     return rows;
   }
 
+  Future<List<CoreConfigCompanion>> _clashYamlRows(String plaintext) async {
+    final rows = <CoreConfigCompanion>[];
+    for (final outbound in parseClashYaml(plaintext)) {
+      try {
+        final error = await _validate(XrayValidation.nodes([outbound]));
+        if (error.isEmpty) rows.add(outboundCompanion(outbound));
+      } catch (_) {
+        // Skip nodes Xray rejects without discarding the rest.
+      }
+    }
+    return rows;
+  }
+
   Future<SubscriptionConfigurationResult> _readOrdinary(
     String plaintext, {
     bool convertedToOrdinary = false,
   }) async {
-    final rows = await _nodes(plaintext);
+    final rows = looksLikeClashYaml(plaintext)
+        ? await _clashYamlRows(plaintext)
+        : await _nodes(plaintext);
     if (rows.isEmpty) {
       throw const FormatException('The subscription contains no usable nodes');
     }

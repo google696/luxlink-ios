@@ -60,6 +60,12 @@ jobs:
           dart run build_runner build
           dart run tool/ffigen.dart
 
+      - name: Analyze and test import code
+        working-directory: OneXray
+        run: |
+          dart analyze lib/service/servers/clash_yaml.dart lib/service/servers/import.dart lib/service/servers/subscription/reader.dart test/service/servers/clash_yaml_test.dart
+          flutter test test/service/servers/clash_yaml_test.dart
+
       - name: Build iOS (no codesign)
         working-directory: OneXray
         run: flutter build ios --release --no-codesign
